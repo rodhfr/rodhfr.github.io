@@ -107,9 +107,8 @@ def make_card(link: dict[str, str]) -> str:
     description = ""
     if link["description"]:
         description = f'<span class="link-description">{esc(link["description"])}</span>'
-    target = "" if link["url"].startswith("mailto:") else ' target="_blank" rel="noopener noreferrer"'
     return (
-        f'<a class="link-card" href="{esc(link["url"])}"{target}>'
+        f'<a class="link-card" href="{esc(link["url"])}">'
         f'{icon}<span class="link-copy"><span class="link-name">{esc(link["name"])}</span>'
         f'{description}</span><span class="link-arrow" aria-hidden="true">↗</span></a>'
     )
