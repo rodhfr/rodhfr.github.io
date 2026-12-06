@@ -10,13 +10,6 @@ group = "Watch"
 icon = "arcticons:anime-center"
 
 [[links]]
-name = "MoeSeason Web"
-url = "http://ani.rodhfr.shop"
-description = "Watch anime on web"
-group = "Watch"
-icon = "arcticons:anime-center"
-
-[[links]]
 name = "GitHub Rodhfr"
 url = "https://github.com/rodhfr?tab=repositories"
 description = "Projetos e repositórios"
