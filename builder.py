@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parent
 CONFIG = ROOT / "links.toml"
 OUTPUT = ROOT / "index.html"
 ICONS = ROOT / "media" / "icons"
+ICONIFY_ICON_PATTERN = re.compile(r"[a-z0-9-]+:[a-z0-9-]+")
 
 
 def text(value: object, field: str) -> str:
@@ -72,7 +73,7 @@ def load_config() -> tuple[str, str, list[dict[str, str]]]:
         if not isinstance(group, str) or not isinstance(description, str):
             raise ValueError(f'"group" e "description" precisam ser texto (link "{name}").')
         if icon is not None:
-            if not isinstance(icon, str) or not re.fullmatch(r"[a-z0-9-]+:[a-z0-9-]+", icon.strip()):
+            if not isinstance(icon, str) or not ICONIFY_ICON_PATTERN.fullmatch(icon.strip()):
                 raise ValueError(f'Ícone inválido para "{name}": use o formato Iconify "coleção:nome".')
             icon = icon.strip()
         links.append({

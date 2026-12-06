@@ -17,6 +17,13 @@ group = "Desenvolvimento"
 icon = "simple-icons:github"
 
 [[links]]
+name = "ChatGPT"
+url = "https://chatgpt.com/"
+description = "Converse com o ChatGPT"
+group = "Desenvolvimento"
+icon = "simple-icons:openai"
+
+[[links]]
 name = "Jupii Local"
 url = "http://192.168.1.180:9093/#4368978b94144a95b2d9af540e9b9002"
 group = "Watch"
