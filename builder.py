@@ -139,7 +139,9 @@ def render(title: str, subtitle: str, links: list[dict[str, str]]) -> str:
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f6f7f9">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#111318" media="(prefers-color-scheme: dark)">
     <meta name="description" content="{esc(subtitle)}">
     <title>{esc(title)}</title>
     <link rel="stylesheet" href="./style.css">

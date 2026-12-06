@@ -1,5 +1,5 @@
 :root {
-  color-scheme: light;
+  color-scheme: light dark;
   --page: #f6f7f9;
   --surface: #ffffff;
   --ink: #20242c;
@@ -61,6 +61,32 @@ h1 { margin: 0; font: 800 clamp(34px, 6vw, 46px)/1.12 'Manrope', sans-serif; let
 .site-footer { margin-top: 56px; color: #9aa0aa; font-size: 11px; text-align: center; }
 .site-footer span { padding: 0 5px; }
 .site-footer code { color: #777f8c; font-size: 11px; }
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #111318;
+    --surface: #1a1d24;
+    --ink: #f1f3f5;
+    --muted: #a6adba;
+    --line: #2c313b;
+    --accent: #a6b0ff;
+    --accent-soft: #282d4b;
+  }
+
+  body {
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(89, 103, 216, .18), transparent 35rem),
+      var(--page);
+  }
+
+  .group-title { color: #a6adba; }
+  .link-card { box-shadow: 0 2px 5px rgba(0, 0, 0, .18); }
+  .link-card:hover, .link-card:focus-visible { border-color: #5662a3; box-shadow: 0 8px 22px rgba(0, 0, 0, .28); }
+  .link-arrow { color: #8b93a2; }
+  .status { border-color: #3a414d; }
+  .site-footer { color: #8b93a2; }
+  .site-footer code { color: #a6adba; }
+}
 
 @media (max-width: 540px) {
   .page-shell { width: min(100% - 32px, 420px); padding-top: 56px; }
