@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the static homepage from links.toml for GitHub Pages."""
+"""Generate the static homepage and configured icon links from links.toml."""
 
 from __future__ import annotations
 

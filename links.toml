@@ -28,3 +28,10 @@ name = "Jupii Local"
 url = "http://192.168.1.180:9093/#4368978b94144a95b2d9af540e9b9002"
 group = "Watch"
 icon = "mdi:dlna"
+
+[[links]]
+name = "OSRS Ironman Slayer Guide"
+url = "https://oldschool.runescape.wiki/w/Ironman_Guide/Slayer"
+description = "Guia de Slayer para Ironman"
+group = "Gaming"
+icon = "game-icons:crossed-swords"
