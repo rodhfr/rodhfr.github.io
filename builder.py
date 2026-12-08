@@ -98,7 +98,7 @@ def esc(value: str) -> str:
     return html.escape(value, quote=True)
 
 
-def make_card(link: dict[str, str], number: int) -> str:
+def make_card(link: dict[str, str]) -> str:
     if link["icon"]:
         icon = (
             f'<span class="link-icon" aria-hidden="true">'
@@ -115,10 +115,11 @@ def make_card(link: dict[str, str], number: int) -> str:
     description = ""
     if link["description"]:
         description = f'<span class="link-description">{esc(link["description"])}</span>'
+    shortcut = f'<kbd class="link-shortcut">{esc(link["shortcut"].upper())}</kbd>' if link["shortcut"] else ""
     return (
         f'<a class="link-card" href="{esc(link["url"])}" data-shortcut="{esc(link["shortcut"])}">'
         f'{icon}<span class="link-copy"><span class="link-name">{esc(link["name"])}</span>'
-        f'{description}</span><kbd class="link-shortcut">{esc(link["shortcut"].upper()) + " / " if link["shortcut"] else ""}{number}</kbd>'
+        f'{description}</span>{shortcut}'
         f'<span class="link-arrow" aria-hidden="true">↗</span></a>'
     )
 
@@ -129,13 +130,8 @@ def render(title: str, subtitle: str, links: list[dict[str, str]]) -> str:
         groups.setdefault(link["group"], []).append(link)
 
     sections = []
-    number = 0
     for group, group_links in groups.items():
-        cards = []
-        for link in group_links:
-            number += 1
-            cards.append(make_card(link, number))
-        cards_html = "\n".join(cards)
+        cards_html = "\n".join(make_card(link) for link in group_links)
         sections.append(
             f'<section class="link-group"><h2 class="group-title">{esc(group)}</h2>'
             f'<div class="link-grid">{cards_html}</div></section>'
@@ -173,25 +169,12 @@ def render(title: str, subtitle: str, links: list[dict[str, str]]) -> str:
       <footer class="site-footer">configurado em <code>links.toml</code></footer>
     </main>
     <script>
-      let digits = '', shortcutTimer;
       document.addEventListener('keydown', (event) => {{
         if (event.ctrlKey || event.altKey || event.metaKey || event.shiftKey || event.repeat ||
             event.target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(event.target.tagName)) return;
-        if (/^[a-z]$/.test(event.key)) {{
-          clearTimeout(shortcutTimer);
-          digits = '';
-          const link = [...document.querySelectorAll('.link-card')].find(card => card.dataset.shortcut === event.key);
-          if (link) link.click();
-          return;
-        }}
-        if (!/^[0-9]$/.test(event.key)) return;
-        digits += event.key;
-        clearTimeout(shortcutTimer);
-        shortcutTimer = setTimeout(() => {{
-          const link = document.querySelectorAll('.link-card')[Number(digits) - 1];
-          digits = '';
-          if (link) link.click();
-        }}, 500);
+        if (!/^[a-z]$/.test(event.key)) return;
+        const link = [...document.querySelectorAll('.link-card')].find(card => card.dataset.shortcut === event.key);
+        if (link) link.click();
       }});
     </script>
   </body>
