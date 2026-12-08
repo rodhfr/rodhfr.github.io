@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the static homepage and configured icon links from links.toml."""
+"""Generate the homepage and configured links, including YouTube, from links.toml."""
 
 from __future__ import annotations
 

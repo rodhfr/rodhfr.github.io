@@ -10,6 +10,12 @@ group = "Watch"
 icon = "arcticons:anime-center"
 
 [[links]]
+name = "YouTube"
+url = "https://www.youtube.com/"
+group = "Watch"
+icon = "simple-icons:youtube"
+
+[[links]]
 name = "GitHub Rodhfr"
 url = "https://github.com/rodhfr?tab=repositories"
 description = "Projetos e repositórios"
