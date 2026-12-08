@@ -2,6 +2,8 @@
 
 Uma homepage estática gerada por `builder.py`. Os links e seus grupos são configurados em `links.toml`.
 
+Pressione o número exibido no cartão para abrir o link. Para números com mais de um dígito, digite os dígitos em sequência.
+
 ## Publicar no GitHub Pages
 
 1. Rode `python3 builder.py` para gerar o `index.html`.

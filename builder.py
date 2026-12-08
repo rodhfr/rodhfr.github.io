@@ -90,7 +90,7 @@ def esc(value: str) -> str:
     return html.escape(value, quote=True)
 
 
-def make_card(link: dict[str, str]) -> str:
+def make_card(link: dict[str, str], number: int) -> str:
     if link["icon"]:
         icon = (
             f'<span class="link-icon" aria-hidden="true">'
@@ -110,7 +110,8 @@ def make_card(link: dict[str, str]) -> str:
     return (
         f'<a class="link-card" href="{esc(link["url"])}">'
         f'{icon}<span class="link-copy"><span class="link-name">{esc(link["name"])}</span>'
-        f'{description}</span><span class="link-arrow" aria-hidden="true">↗</span></a>'
+        f'{description}</span><kbd class="link-shortcut">{number}</kbd>'
+        f'<span class="link-arrow" aria-hidden="true">↗</span></a>'
     )
 
 
@@ -120,11 +121,16 @@ def render(title: str, subtitle: str, links: list[dict[str, str]]) -> str:
         groups.setdefault(link["group"], []).append(link)
 
     sections = []
+    number = 0
     for group, group_links in groups.items():
-        cards = "\n".join(make_card(link) for link in group_links)
+        cards = []
+        for link in group_links:
+            number += 1
+            cards.append(make_card(link, number))
+        cards_html = "\n".join(cards)
         sections.append(
             f'<section class="link-group"><h2 class="group-title">{esc(group)}</h2>'
-            f'<div class="link-grid">{cards}</div></section>'
+            f'<div class="link-grid">{cards_html}</div></section>'
         )
 
     if not sections:
@@ -158,6 +164,21 @@ def render(title: str, subtitle: str, links: list[dict[str, str]]) -> str:
       </div>
       <footer class="site-footer">configurado em <code>links.toml</code></footer>
     </main>
+    <script>
+      let digits = '', shortcutTimer;
+      document.addEventListener('keydown', (event) => {{
+        if (event.ctrlKey || event.altKey || event.metaKey || event.shiftKey || event.repeat ||
+            event.target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(event.target.tagName) ||
+            !/^[0-9]$/.test(event.key)) return;
+        digits += event.key;
+        clearTimeout(shortcutTimer);
+        shortcutTimer = setTimeout(() => {{
+          const link = document.querySelectorAll('.link-card')[Number(digits) - 1];
+          digits = '';
+          if (link) link.click();
+        }}, 500);
+      }});
+    </script>
   </body>
 </html>
 '''
