@@ -18,8 +18,22 @@ group = "Watch"
 icon = "simple-icons:youtube"
 
 [[links]]
-name = "GitHub Rodhfr"
+name = "Letterboxd"
+shortcut = "l"
+url = "https://letterboxd.com/"
+group = "Watch"
+icon = "simple-icons:letterboxd"
+
+[[links]]
+name = "Google"
 shortcut = "g"
+url = "https://www.google.com/"
+group = "Links"
+icon = "simple-icons:google"
+
+[[links]]
+name = "GitHub Rodhfr"
+shortcut = "h"
 url = "https://github.com/rodhfr?tab=repositories"
 description = "Projetos e repositórios"
 group = "Desenvolvimento"
