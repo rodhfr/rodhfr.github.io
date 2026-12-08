@@ -62,6 +62,7 @@ def load_config() -> tuple[str, str, list[dict[str, str]]]:
         raise ValueError('Use um ou mais blocos "[[links]]" em links.toml.')
 
     links = []
+    shortcuts = set()
     for index, raw_link in enumerate(raw_links, start=1):
         if not isinstance(raw_link, dict):
             raise ValueError(f'O link {index} precisa estar em um bloco "[[links]]".')
@@ -70,6 +71,12 @@ def load_config() -> tuple[str, str, list[dict[str, str]]]:
         group = raw_link.get("group", "Links")
         description = raw_link.get("description", "")
         icon = raw_link.get("icon")
+        shortcut = raw_link.get("shortcut", "")
+        if not isinstance(shortcut, str) or (shortcut and not re.fullmatch(r"[a-z]", shortcut)):
+            raise ValueError(f'Atalho inválido para "{name}": use uma letra minúscula de a a z.')
+        if shortcut and shortcut in shortcuts:
+            raise ValueError(f'Atalho duplicado: "{shortcut}".')
+        shortcuts.add(shortcut)
         if not isinstance(group, str) or not isinstance(description, str):
             raise ValueError(f'"group" e "description" precisam ser texto (link "{name}").')
         if icon is not None:
@@ -82,6 +89,7 @@ def load_config() -> tuple[str, str, list[dict[str, str]]]:
             "group": group.strip() or "Links",
             "description": description.strip(),
             "icon": icon or "",
+            "shortcut": shortcut,
         })
     return title, subtitle, links
 
@@ -108,9 +116,9 @@ def make_card(link: dict[str, str], number: int) -> str:
     if link["description"]:
         description = f'<span class="link-description">{esc(link["description"])}</span>'
     return (
-        f'<a class="link-card" href="{esc(link["url"])}">'
+        f'<a class="link-card" href="{esc(link["url"])}" data-shortcut="{esc(link["shortcut"])}">'
         f'{icon}<span class="link-copy"><span class="link-name">{esc(link["name"])}</span>'
-        f'{description}</span><kbd class="link-shortcut">{number}</kbd>'
+        f'{description}</span><kbd class="link-shortcut">{esc(link["shortcut"].upper()) + " / " if link["shortcut"] else ""}{number}</kbd>'
         f'<span class="link-arrow" aria-hidden="true">↗</span></a>'
     )
 
@@ -168,8 +176,15 @@ def render(title: str, subtitle: str, links: list[dict[str, str]]) -> str:
       let digits = '', shortcutTimer;
       document.addEventListener('keydown', (event) => {{
         if (event.ctrlKey || event.altKey || event.metaKey || event.shiftKey || event.repeat ||
-            event.target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(event.target.tagName) ||
-            !/^[0-9]$/.test(event.key)) return;
+            event.target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(event.target.tagName)) return;
+        if (/^[a-z]$/.test(event.key)) {{
+          clearTimeout(shortcutTimer);
+          digits = '';
+          const link = [...document.querySelectorAll('.link-card')].find(card => card.dataset.shortcut === event.key);
+          if (link) link.click();
+          return;
+        }}
+        if (!/^[0-9]$/.test(event.key)) return;
         digits += event.key;
         clearTimeout(shortcutTimer);
         shortcutTimer = setTimeout(() => {{

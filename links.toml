@@ -4,6 +4,7 @@ subtitle = "Centralizador de Links."
 
 [[links]]
 name = "MoeSeason Local"
+shortcut = "a"
 url = "http://192.168.1.180:5173"
 description = "Watch anime on localhost"
 group = "Watch"
@@ -11,12 +12,14 @@ icon = "arcticons:anime-center"
 
 [[links]]
 name = "YouTube"
+shortcut = "y"
 url = "https://www.youtube.com/"
 group = "Watch"
 icon = "simple-icons:youtube"
 
 [[links]]
 name = "GitHub Rodhfr"
+shortcut = "g"
 url = "https://github.com/rodhfr?tab=repositories"
 description = "Projetos e repositórios"
 group = "Desenvolvimento"
@@ -24,6 +27,7 @@ icon = "simple-icons:github"
 
 [[links]]
 name = "ChatGPT"
+shortcut = "c"
 url = "https://chatgpt.com/"
 description = "Converse com o ChatGPT"
 group = "Desenvolvimento"
@@ -31,12 +35,14 @@ icon = "simple-icons:openai"
 
 [[links]]
 name = "Jupii Local"
+shortcut = "j"
 url = "http://192.168.1.180:9093/#4368978b94144a95b2d9af540e9b9002"
 group = "Watch"
 icon = "mdi:dlna"
 
 [[links]]
 name = "OSRS Ironman Slayer Guide"
+shortcut = "o"
 url = "https://oldschool.runescape.wiki/w/Ironman_Guide/Slayer"
 description = "Guia de Slayer para Ironman"
 group = "Gaming"

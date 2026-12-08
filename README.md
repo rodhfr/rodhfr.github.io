@@ -2,7 +2,7 @@
 
 Uma homepage estática gerada por `builder.py`. Os links e seus grupos são configurados em `links.toml`.
 
-Pressione o número exibido no cartão para abrir o link. Para números com mais de um dígito, digite os dígitos em sequência.
+Pressione a letra ou o número exibido no cartão para abrir o link. Para números com mais de um dígito, digite os dígitos em sequência.
 
 ## Publicar no GitHub Pages
 
@@ -27,6 +27,8 @@ icon = "mdi:star"
 ```
 
 `name` e `url` são obrigatórios. `description`, `group` e `icon` são opcionais. O campo `icon` aceita nomes públicos do Iconify no formato `coleção:nome`, como `mdi:star` ou `simple-icons:github`. Esses ícones são carregados pelo componente oficial do Iconify a partir da API pública, então precisam de internet no navegador. Sem `icon`, o builder procura um PNG ou ICO local em `media/icons/`, usando o nome do link em minúsculas e com palavras separadas por hífen: por exemplo, `Google Drive` procura `media/icons/google-drive.png` e depois `media/icons/google-drive.ico`. PNG tem preferência se ambos existirem. Se nenhum arquivo for encontrado, a página mostra a inicial do nome.
+
+O campo opcional `shortcut` define uma letra minúscula única de `a` a `z` para o link. Todos os links também recebem um número automaticamente.
 
 O builder usa `tomllib`, incluído no Python 3.11 ou mais recente, e gera HTML estático. Mantenha `index.html`, `style.css`, `links.toml` e a pasta `media/icons/` na raiz para servir pelo Pages.
 # dashy
